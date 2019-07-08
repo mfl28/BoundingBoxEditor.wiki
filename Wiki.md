@@ -146,7 +146,7 @@ small tag icon will be displayed next to their corresponding tree-item in the `A
 To remove a tag from the tag-list of a bounding box, select the box then click on the `x`-icon next to the tag you want to delete in the `Tags` panel.
 
 <p align="center">
-  <img src="demo-media/tagging.gif" height=400 />
+  <img src="demo-media/tagging.gif" height=450 />
   <br>
   <em>Adding and removing tags from a bounding box</em>
 </p>
@@ -157,7 +157,7 @@ To save all image annotations in your current session click `File` > `Save Annot
 
 #### Sample annotation
 <p align="center">
-  <img src="demo-media/saveexample.png" height=400 />
+  <img src="demo-media/saveexample.png" height=450 />
   <br>
   <em>Sample annotation</em>
 </p>
