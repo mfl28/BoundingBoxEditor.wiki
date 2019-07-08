@@ -14,20 +14,20 @@ To open an image folder, click `File` > `Open Folder...` and select the folder w
 ### Navigating the images
 To navigate the loaded images, you can either use the navigation buttons on the top of the main image panel, use the shortcut keys `A` (previous image) and `D` (next image) or you can directly click on images in the `Images` side-panel.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/navigationbox.png" height=30 />
-  </br>
+  <br>
   <em>Navigation buttons</em>
-</div>
+</p>
 
 ### Zooming and panning an image
 Move your mouse-pointer over the central main image panel, hold `CTRL` and use your mouse-wheel to zoom in and out of the image relative to the mouse-pointer position. To pan the zoomed image, hold `CTRL`, then click and drag the image to change the visible portion.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/zooming_panning.gif" height=500 />
-  </br>
+  <br>
   <em>Zooming and panning</em>
-</div>
+</p>
 
 ### Resetting the image size and re-centering the image
 To reset an image to its selected default size (see Setting default image size mode) and re-center it in the main image panel, click on the corresponding `Reset Image Size and Center` icon in the top panel of the main image panel.
@@ -39,20 +39,20 @@ By toggling the `View` > `Maximize Images` menu-item, you can choose between two
 You can search and select image files in the `Search filename` text-field at the top of the right side-panel.
 Filenames are searched as you type and the first file whose filename starts with the typed string will be selected automatically.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/filesearching.gif" height=500 />
-  </br>
+  <br>
   <em>Searching image files</em>
-</div>
+</p>
 
 ## Categories
 You can find the categories panel at the top of the left side-panel.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/categorypanel.png" height=300 />
-  </br>
+  <br>
   <em>Categories panel</em>
-</div>
+</p>
 
 ### Adding a category
 To add a new object-category, type the name of the new category into the `Category Name` text-field (shortcut: `CTRL-N` to focus), optionally choose a color for the category using the color-picker, then press `ENTER` or click the `Add` button to create the new category. 
@@ -76,11 +76,11 @@ A bounding box can at any given time be in any of the following three states:
 2. __Highlighted__ (opaque fill): Highlight a bounding box by either hovering directly over it in the main image panel or by hovering over its corresponding item in the `Annotated objects` tree.
 3. Neither selected nor highlighted (transparent fill)
 
-<div align="center">
-  <img src="demo-media/states.png" height=300 />
-  </br>
+<p align="center">
+  <img src="demo-media/states.png" height=200 />
+  <br>
   <em>The bounding box states 1 (selected), 2 (highlighted) and 3 (neither)</em>
-</div>
+</p>
 
 ### Drawing a new bounding box
 To create a new bounding box, you first have to select the category it should be assigned to in the `Categories` panel, then draw the bounding box on the image in the main image panel by clicking, dragging and then releasing the primary mouse button. The newly created bounding box will be automatically selected and a corresponding entry in the `Annotated objects` tree will be created.
@@ -88,11 +88,11 @@ To create a new bounding box, you first have to select the category it should be
 ### Resizing and moving a bounding box
 To be able to resize a bounding box, it has to be selected first, then you can drag the resize handles to change the size. To move a bounding box, click inside it, then drag your mouse.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/moving_resizing.gif" height=500 />
-  </br>
+  <br>
   <em>Moving and resizing a bounding box</em>
-</div>
+</p>
 
 ### Hiding and unhiding a bounding box
 To temporarily hide a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Hide` in the context menu. You can also click on the rectangular icon on the box's tree-item to toggle its visibility on and off.
@@ -103,11 +103,11 @@ To hide and unhide all bounding boxes at once, use the eye off/on icons on the l
 ### Hiding and unhiding a category
 You can click on the rectangular icon on a category's tree-item to toggle the visibility of all assigned bounding boxes on and off. Alternatively right click the category's tree-item and click `Hide` in the context-menu.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/hiding.gif" height=500 />
-  </br>
+  <br>
   <em>Moving and resizing a bounding box</em>
-</div>
+</p>
  
 ### Deleting a bounding box
 To delete a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Delete` in the context menu. Alternatively you can use press the `DEL`-key to delete the currently selected bounding box.
@@ -115,19 +115,19 @@ To delete a bounding box, either right click the box itself or its corresponding
 
 ### Nesting bounding boxes
 The program allows you to nest bounding boxes using the `Annotated objects` tree. In the example below the bounding box corresponding to the object `Nose 1` is made a part of the bounding box corresponding to the object `Face 1` by dragging and dropping its tree item on top of `Face 1` object's tree item.
-<div align="center">
+<p align="center">
   <img src="demo-media/boundingboxnesting.gif" height=200 />
-  </br>
+  <br>
   <em>Nesting and 'unnesting' a bounding box</em>
-</div>
+</p>
 
 ### Nesting categories
 You can also make a whole category (including all its child bounding boxes) a child of a target bounding box by dragging and dropping it on target's corresponding tree item.
-<div align="center">
+<p align="center">
   <img src="demo-media/categorynesting.gif" height=200 />
-  </br>
+  <br>
   <em>Nesting and 'unnesting' a whole category.</em>
-</div>
+</p>
 
 ### Adding a tag to a bounding box
 You can tag existing bounding boxes by using the `Tags` panel. To add a new tag to a bounding box, first select it (see Selected state) then click on `New tag` in the `Tags` panel (shortcut `CTRL-T` to focus) and type the tag-name. Finally press `ENTER` to add the new tag to the tag-list of the selected bounding box. Currently, only the following tag-names will be considered when saving or loading annotations to/from files:
@@ -145,22 +145,22 @@ small tag icon will be displayed next to their corresponding tree-item in the `A
 ### Removing a tag from a bounding box
 To remove a tag from the tag-list of a bounding box, select the box then click on the `x`-icon next to the tag you want to delete in the `Tags` panel.
 
-<div align="center">
+<p align="center">
   <img src="demo-media/tagging.gif" height=700 />
-  </br>
+  <br>
   <em>Adding and removing tags from a bounding box</em>
-</div>
+</p>
 
 ## Annotations
 ### Saving annotations
 To save all image annotations in your current session click `File` > `Save Annotations...` and choose a target folder for the annotation files. The annotations will be saved as XML files using the [Pascal VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format. For every image that contains at least one bounding box, exactly one XML file will be created. The filename of annotation files follows the pattern: <p align="center">`<image-filename>_<image-file-extension>_A.xml`</p> For example, the annotation file for an image file `dummy.png` would be named `dummy_png_A.xml`.
 
 #### Sample annotation
-<div align="center">
+<p align="center">
   <img src="demo-media/saveexample.png" height=700 />
-  </br>
+  <br>
   <em>Sample annotation</em>
-</div>
+</p>
 
 An annotation file containing the following data was produced after annotating a single image with 3 bounding boxes as in the image above and then clicking the `File` > `Save Annotations...` menu-item:
 ```xml
