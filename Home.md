@@ -12,7 +12,7 @@ To open an image folder, click `File` > `Open Folder...` and select the folder w
 
 
 ### Navigating the images
-To navigate the loaded images, you can either use the navigation buttons on the top of the main image panel, use the shortcut keys `A` (previous image) and `D` (next image) or you can directly click on images in the `Images` side-panel.
+To navigate the loaded images, you can either use the navigation buttons on the top of the main image panel, use the shortcut keys <kbd>A</kbd> (previous image) and <kbd>D</kbd> (next image) or you can directly click on images in the `Images` side-panel.
 
 <p align="center">
   <img src="demo-media/navigationbox.png" height=30 />
@@ -21,7 +21,7 @@ To navigate the loaded images, you can either use the navigation buttons on the 
 </p>
 
 ### Zooming and panning an image
-Move your mouse-pointer over the central main image panel, hold `CTRL` and use your mouse-wheel to zoom in and out of the image relative to the mouse-pointer position. To pan the zoomed image, hold `CTRL`, then click and drag the image to change the visible portion.
+Move your mouse-pointer over the central main image panel, hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on Mac) and use your mouse-wheel to zoom in and out of the image relative to the mouse-pointer position. To pan the zoomed image, hold <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> on Mac), then click and drag the image to change the visible portion.
 
 <p align="center">
   <img src="demo-media/zooming_panning.gif" height=500 />
@@ -55,7 +55,7 @@ You can find the categories panel at the top of the left side-panel.
 </p>
 
 ### Adding a category
-To add a new object-category, type the name of the new category into the `Category Name` text-field (shortcut: `CTRL-N` to focus), optionally choose a color for the category using the color-picker, then press `ENTER` or click the `Add` button to create the new category. 
+To add a new object-category, type the name of the new category into the `Category Name` text-field (shortcut: <kbd>Ctrl</kbd>+<kbd>N</kbd> (<kbd>Cmd</kbd>+<kbd>N</kbd> on Mac) to focus), optionally choose a color for the category using the color-picker, then press `ENTER` or click the `Add` button to create the new category. 
 <p><em>Note:</em> Category names are case sensitive and must be unique.</p>
 
 ### Deleting a category
@@ -63,11 +63,11 @@ To delete a category, click on the `x` icon next to the category name.
 <p><em>Note:</em> You cannot delete a category that has bounding boxes assigned to it. Trying to do so will result in an error dialog being shown that displays the number of bounding boxes which are currently assigned to the category.</p>
 
 ### Editing a category
-You can change the name of an existing category by clicking on the category's name and typing the new name and then pressing `ENTER` (note that category names are case sensitive and must be unique). To change the color of a category right click on the category and use the color-picker on the `Color` menu item.
+You can change the name of an existing category by clicking on the category's name and typing the new name and then pressing <kbd>Enter</kbd> (note that category names are case sensitive and must be unique). To change the color of a category right click on the category and use the color-picker on the `Color` menu item.
 
 ### Searching a category
 You can search categories by their name using the `Search Category` text-field at the top of the categories panel
-(shortcut: `CTRL-F` to focus). Categories are searched as you type and the first category that starts with the typed sequence of letters will be selected automatically.
+(shortcut: <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>Cmd</kbd>+<kbd>F</kbd> on Mac) to focus). Categories are searched as you type and the first category that starts with the typed sequence of letters will be selected automatically.
 
 ## Bounding Boxes
 A bounding box can at any given time be in any of the following three states:
@@ -96,8 +96,8 @@ To be able to resize a bounding box, it has to be selected first, then you can d
 
 ### Hiding and unhiding a bounding box
 To temporarily hide a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Hide` in the context menu. You can also click on the rectangular icon on the box's tree-item to toggle its visibility on and off.
-Another way of hiding the currently selected box is by using the shortcut `CTRL-H` and unhiding it with  `CTRL-V`. 
-To hide and unhide all bounding boxes at once, use the eye off/on icons on the left side of the main image panel toolbar or use the shortcuts `CTRL-ALT-H` and `CTRL-ALT-V`.
+Another way of hiding the currently selected box is by using the shortcut <kbd>Ctrl</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>H</kbd> on Mac) and unhiding it with <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on Mac). 
+To hide and unhide all bounding boxes at once, use the eye off/on icons on the left side of the main image panel toolbar or use the shortcuts <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> on Mac) and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> on Mac).
 <p><em>Note:</em> Hiding is recursive, if you hide a bounding box, all bounding boxes belonging to its child categories will also be hidden.</p>
 
 ### Hiding and unhiding a category
@@ -110,7 +110,7 @@ You can click on the rectangular icon on a category's tree-item to toggle the vi
 </p>
  
 ### Deleting a bounding box
-To delete a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Delete` in the context menu. Alternatively you can use press the `DEL`-key to delete the currently selected bounding box.
+To delete a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Delete` in the context menu. Alternatively you can use press the <kbd>Delete</kbd>-key to delete the currently selected bounding box.
 <p><em>Note:</em> Deleting is recursive, if you delete a bounding box, all bounding boxes belonging to its child categories will also be deleted.</p>
 
 ### Nesting bounding boxes
@@ -130,7 +130,7 @@ You can also make a whole category (including all its child bounding boxes) a ch
 </p>
 
 ### Adding a tag to a bounding box
-You can tag existing bounding boxes by using the `Tags` panel. To add a new tag to a bounding box, first select it (see Selected state) then click on `New tag` in the `Tags` panel (shortcut `CTRL-T` to focus) and type the tag-name. Finally press `ENTER` to add the new tag to the tag-list of the selected bounding box. Currently, only the following tag-names will be considered when saving or loading annotations to/from files:
+You can tag existing bounding boxes by using the `Tags` panel. To add a new tag to a bounding box, first select it (see Selected state) then click on `New tag` in the `Tags` panel (shortcut <kbd>Ctrl</kbd>+<kbd>T</kbd> (<kbd>Cmd</kbd>+<kbd>T</kbd> on Mac) to focus) and type the tag-name. Finally press <kbd>Enter</kbd> to add the new tag to the tag-list of the selected bounding box. Currently, only the following tag-names will be considered when saving or loading annotations to/from files:
 * `difficult`
 * `occluded`
 * `truncated`
@@ -234,4 +234,6 @@ When importing annotations from existing files, the following XML-elements are o
 <actions></actions>
 ```
 All other elements occurring in the sample annotation XML-output are mandatory. Importing an XML-file with any missing mandatory elements will result in an error.
-<p><em>Note:</em> Some annotation files, such as those contained in Google's VOC 2012 database, may contain additional XML-elements e.g.: <code> source, database, image, segmented ...</code> - currently these elements are ignored.</p>
+<p><em>Note:</em> Some annotation files, such as those contained in the 
+[Pascal VOC 2012](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/) database, may contain additional XML-elements e.g.: 
+<code> source, database, image, segmented ...</code> - currently these elements are ignored.</p>
