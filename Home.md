@@ -235,5 +235,5 @@ When importing annotations from existing files, the following XML-elements are o
 ```
 All other elements occurring in the sample annotation XML-output are mandatory. Importing an XML-file with any missing mandatory elements will result in an error.
 <p><em>Note:</em> Some annotation files, such as those contained in the 
-[Pascal VOC 2012](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/) database, may contain additional XML-elements e.g.: 
+<a href="http://host.robots.ox.ac.uk/pascal/VOC/voc2012/">Pascal VOC 2012 dataset</a>, may contain additional XML-elements e.g.: 
 <code> source, database, image, segmented ...</code> - currently these elements are ignored.</p>
