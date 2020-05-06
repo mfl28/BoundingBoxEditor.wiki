@@ -1,7 +1,10 @@
 Welcome to the BoundingBoxEditor wiki!
 
 # User Manual
+*Based on Bounding Box Editor* [![Generic badge](https://img.shields.io/badge/release-v2.0.0-blue.svg)](https://github.com/mfl28/BoundingBoxEditor/releases/tag/v2.0.0/).
+
 The following pages describe how to use the application's main functions. Functions are grouped by topic.
+
 ## Images
 
 ### Opening an image folder
@@ -40,13 +43,13 @@ You can search and select image files in the `Search filename` text-field at the
 Filenames are searched as you type and the first file whose filename starts with the typed string will be selected automatically.
 
 <p align="center">
-  <img src="demo-media/filesearching.gif" height=500 />
+  <img src="demo-media/filesearching.gif" height=400 />
   <br>
   <em>Searching image files</em>
 </p>
 
 ## Categories
-You can find the categories panel at the top of the left side-panel.
+You can find the categories panel at the top of the left side-panel. It shows a list of currently existing object categories. The currently selected category is highlighted.
 
 <p align="center">
   <img src="demo-media/categorypanel.png" height=300 />
@@ -54,11 +57,11 @@ You can find the categories panel at the top of the left side-panel.
   <em>Categories panel</em>
 </p>
 
-### Adding a category
-To add a new object-category, type the name of the new category into the `Category Name` text-field (shortcut: <kbd>Ctrl</kbd>+<kbd>N</kbd> (<kbd>Cmd</kbd>+<kbd>N</kbd> on Mac) to focus), optionally choose a color for the category using the color-picker, then press `ENTER` or click the `Add` button to create the new category. 
+### Adding and removing a category
+To add a new object-category, type the name of the new category into the `Category Name` text-field (shortcut: <kbd>Ctrl</kbd>+<kbd>N</kbd> (<kbd>Cmd</kbd>+<kbd>N</kbd> on Mac) to focus), optionally choose a color for the category using the color-picker, then press <kbd>Enter</kbd> or click the `Add` button to create the new category. The newly created category will be selected automatically.
+
 <p><em>Note:</em> Category names are case sensitive and must be unique.</p>
 
-### Deleting a category
 To delete a category, click on the `x` icon next to the category name. 
 <p><em>Note:</em> You cannot delete a category that has bounding boxes assigned to it. Trying to do so will result in an error dialog being shown that displays the number of bounding boxes which are currently assigned to the category.</p>
 
@@ -70,8 +73,8 @@ You can search categories by their name using the `Search Category` text-field a
 (shortcut: <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>Cmd</kbd>+<kbd>F</kbd> on Mac) to focus). Categories are searched as you type and the first category that starts with the typed sequence of letters will be selected automatically.
 
 ## Bounding Boxes
-A bounding box can at any given time be in any of the following three states:
-1. __Selected__ (opaque fill and resize handles visible):
+A bounding box (rectangular or polygonal) can at any given time be in any of the following three states:
+1. __Selected__ (opaque fill and move/resize handles visible):
    Select a bounding box by either directly clicking on it in the main image panel or by clicking on its corresponding item in the `Annotated objects` tree.
 2. __Highlighted__ (opaque fill): Highlight a bounding box by either hovering directly over it in the main image panel or by hovering over its corresponding item in the `Annotated objects` tree.
 3. Neither selected nor highlighted (transparent fill)
@@ -80,18 +83,6 @@ A bounding box can at any given time be in any of the following three states:
   <img src="demo-media/states.png" height=200 />
   <br>
   <em>The bounding box states 1 (selected), 2 (highlighted) and 3 (neither)</em>
-</p>
-
-### Drawing a new bounding box
-To create a new bounding box, you first have to select the category it should be assigned to in the `Categories` panel, then draw the bounding box on the image in the main image panel by clicking, dragging and then releasing the primary mouse button. The newly created bounding box will be automatically selected and a corresponding entry in the `Annotated objects` tree will be created.
-
-### Resizing and moving a bounding box
-To be able to resize a bounding box, it has to be selected first, then you can drag the resize handles to change the size. To move a bounding box, click inside it, then drag your mouse.
-
-<p align="center">
-  <img src="demo-media/moving_resizing.gif" height=500 />
-  <br>
-  <em>Moving and resizing a bounding box</em>
 </p>
 
 ### Hiding and unhiding a bounding box
@@ -106,7 +97,7 @@ You can click on the rectangular icon on a category's tree-item to toggle the vi
 <p align="center">
   <img src="demo-media/hiding.gif" height=500 />
   <br>
-  <em>Moving and resizing a bounding box</em>
+  <em>Hiding and unhiding bounding boxes</em>
 </p>
  
 ### Deleting a bounding box
@@ -129,8 +120,18 @@ You can also make a whole category (including all its child bounding boxes) a ch
   <em>Nesting and 'unnesting' a whole category.</em>
 </p>
 
-### Adding a tag to a bounding box
-You can tag existing bounding boxes by using the `Tags` panel. To add a new tag to a bounding box, first select it (see Selected state) then click on `New tag` in the `Tags` panel (shortcut <kbd>Ctrl</kbd>+<kbd>T</kbd> (<kbd>Cmd</kbd>+<kbd>T</kbd> on Mac) to focus) and type the tag-name. Finally press <kbd>Enter</kbd> to add the new tag to the tag-list of the selected bounding box. Currently, only the following tag-names will be considered when saving or loading annotations to/from files:
+### Changing the category of an existing bounding box
+You can change the assigned category of an existing bounding box by right-clicking on the box itself or on its corresponding item in the `Annotated objects` tree and clicking on the `Change Category` context-menu entry. A small window pops that lets you choose the new category out of the currently existing categories in the `Categories` panel.
+
+<p align="center">
+  <img src="demo-media/category_change.gif" height=425 />
+  <br>
+  <em>Changing the category of an existing bounding box.</em>
+</p>
+
+### Adding and removing tags to and from a bounding box
+You can tag existing bounding boxes by using the `Tags` panel. To add a new tag to a bounding box, first select it (see Selected state) then click on `New tag` in the `Tags` panel (shortcut <kbd>Ctrl</kbd>+<kbd>T</kbd> (<kbd>Cmd</kbd>+<kbd>T</kbd> on Mac) to focus and type the tag-name. Finally press <kbd>Enter</kbd> to add the new tag to the tag-list of the selected bounding box. Currently, only the following tag-names will be considered when saving or loading annotations to/from files:
+
 * `difficult`
 * `occluded`
 * `truncated`
@@ -142,20 +143,79 @@ For bounding boxes with at least one tag, a
 small tag icon will be displayed next to their corresponding tree-item in the `Annotated objects` tree.
 <p><em>Note:</em> Tag-names are case-sensitive and must be unique (Nothing happens if you try to add a tag with an already existing tag-name).</p>
 
-### Removing a tag from a bounding box
 To remove a tag from the tag-list of a bounding box, select the box then click on the `x`-icon next to the tag you want to delete in the `Tags` panel.
 
 <p align="center">
   <img src="demo-media/tagging.gif" height=425 />
   <br>
-  <em>Adding and removing tags from a bounding box</em>
+  <em>Adding and removing tags to and from a bounding box</em>
+</p>
+
+## Shape specific functions - Rectangular Bounding Boxes
+### Drawing a new rectangular bounding box
+To create a new rectangular bounding box, you first have to select the category it should be assigned to in the `Categories` panel, and make sure that you are in `Rectangle Drawing-Mode` (`CTRL-K`). 
+<p align="center">
+  <img src="demo-media/rectangle_drawing_mode.png" height=30 />
+  <br>
+  <em>Rectangle Drawing Mode selected</em>
+</p>
+
+Then draw the bounding box on the image in the main image panel by clicking, dragging and then releasing the primary mouse button. The newly created bounding box will be automatically selected and a corresponding entry in the `Annotated objects` tree will be created.
+
+<p align="center">
+  <img src="demo-media/rectangle_drawing.gif" height=425 />
+  <br>
+  <em>Drawing a rectangular bounding box</em>
+</p>
+
+*Note*: Annotated images can be recognized in the `Images` side-panel by a bold-face image title and a highlighted left border.
+
+### Resizing and moving a rectangular bounding box
+To be able to resize a bounding box, it has to be selected first, then you can drag the resize handles to change the size. To move a bounding box, click inside it, then drag your mouse.
+
+<p align="center">
+  <img src="demo-media/moving_resizing.gif" height=500 />
+  <br>
+  <em>Moving and resizing a bounding box</em>
+</p>
+
+## Shape specific functions - Polygonal Bounding Boxes
+### Drawing a new polygonal bounding box
+To create a new polygonal bounding box, you first have to select the category it should be assigned to in the `Categories` panel, and make sure that you are in `Polygon Drawing-Mode` (`CTRL-P`). 
+<p align="center">
+  <img src="demo-media/polygon_drawing_mode.png" height=25 />
+  <br>
+  <em>Polygon Drawing Mode selected</em>
+</p>
+
+Then create a new polygonal bounding box by subsequently clicking on the image with the primary mouse button to create connected vertices. Notice that the first and currently last vertex are highlighted to indicate that a new vertex will be created between them. Once you are finished, right click anywhere on the image to finalize the polygon.
+A corresponding entry in the `Annotated objects` tree will be created automatically.
+
+<p align="center">
+  <img src="demo-media/polygon_drawing.gif" height=425 />
+  <br>
+  <em>Drawing a polygonal bounding box</em>
+</p>
+
+*Note*: Polygonal bounding boxes cannot be moved as a whole.
+
+### Modifying an existing polygonal box
+After a polygonal box was created you can still modify its shape and add or delete vertices. You may move existing vertices by clicking and dragging them using the primary mouse button. To add new vertices you must first select a path of vertices by middle-clicking on consecutive vertices of the polygon. Then either `SHIFT + Middle-Click` inside the polygon or right click on the polygon and then click the `Add Vertices` entry in the context menu. This will add one new vertex between each pair of selected vertices. To delete selected vertices, either press `SHIFT-DELETE` or use the `Delete Vertices` context menu entry.
+
+<p align="center">
+  <img src="demo-media/polygon_adding_vertices.gif" height=425 />
+  <br>
+  <em>Modifying a polygonal bounding box</em>
 </p>
 
 ## Annotations
-### Saving annotations
-To save all image annotations in your current session click `File` > `Save Annotations...` and choose a target folder for the annotation files. The annotations will be saved as XML files using the [Pascal VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format. For every image that contains at least one bounding box, exactly one XML file will be created. The filename of annotation files follows the pattern: <p align="center">`<image-filename>_<image-file-extension>_A.xml`</p> For example, the annotation file for an image file `dummy.png` would be named `dummy_png_A.xml`.
+### Exporting annotations
+To save all image annotations in your current session click `File` > `Export Annotations`. You can then choose between saving the annotations using the `Pascal-VOC format...` or the `YOLO format...` menu entries. Finally the program will ask you to specify the target folder for the annotation files.
 
-#### Sample annotation
+#### Saving annotations in Pascal VOC format
+If you choose [Pascal-VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format, the annotations will be saved as XML files. For every image that contains at least one bounding box (rectangular or polygonal), exactly one XML file will be created. The filename of annotation files follows the pattern: <p align="center">`<image-filename>_<image-file-extension>_A.xml`</p> For example, the annotation file for an image file `dummy.png` would be named `dummy_png_A.xml`.
+
+##### Sample annotation
 <p align="center">
   <img src="demo-media/saveexample.png" height=425 />
   <br>
@@ -165,7 +225,7 @@ To save all image annotations in your current session click `File` > `Save Annot
 An annotation file containing the following data was produced after annotating a single image with 3 bounding boxes as in the image above and then clicking the `File` > `Save Annotations...` menu-item:
 ```xml
 <annotation>
-    <folder>C:\Samples</folder>
+    <folder>Samples</folder>
     <filename>alexander-popov-Xbh_OGLRfUM-unsplash.jpg</filename>
     <size>
         <width>3000</width>
@@ -218,13 +278,20 @@ An annotation file containing the following data was produced after annotating a
 ```
 <p><em>Note:</em> The <code>actions</code> element will only be added if the corresponding bounding box contains at least one <code>action</code> tag. The elements <code>difficult, truncated, occluded</code> and <code>pose</code> however will always be added and their values set to defaults ('0' for the first three, 'Unspecified' for the latter) if the corresponding tag was not assigned to the bounding box.</p>
 
+#### Saving annotations in YOLO format
+**_Important_:** Only rectangular bounding boxes are exported when using YOLO format because (to my knowledge) the YOLO object detection system cannot handle general polygonal boxes. Also, object tags are not supported by the YOLO format and will simply be ignored during the export.
+
+If you choose to export using [YOLO](https://pjreddie.com/darknet/yolo/) format, the annotations will be saved to one `.txt`-file per image which will be given the same name as the corresponding image file. Each of these files contains descriptions for the **rectangular** bounding boxes (one per line) belonging to the image: <p align="center">`<object-class> <x> <y> <width> <height>`</p> Here `x, y, width` and `height` are given relative to the images width and height (i. e. the values are between 0 and 1). `object-class` is an index into a list of category names which are written to a file called `object.data`.
+
+
 ### Importing annotations
-You can import existing image annotations from a folder containing XML files in the Pascal VOC format, by clicking
-`File` > `Import Annotations...` and selecting the import-directory. If errors occur during the import-process, a dialog window will be displayed, showing you the files which could not be imported as well as a description of the errors. Some of the errors that could occur while loading an annotation from a file include:
+You can import existing image annotations from a folder containing annotation files in either the Pascal-VOC format or the YOLO format, by clicking
+`File` > `Import Annotations` > `Pascal-VOC format.../YOLO format...` and selecting the import-directory. If errors occur during the import-process, a dialog window will be displayed, showing you the files which could not be imported as well as a description of the errors. Some of the errors that could occur while loading an annotation from a file include:
 * The annotation file could not be opened.
 * The file contains data of an annotation to an image file which is not currently loaded in the application.
-* The annotation file does not conform to the expected format (e.g.: non-optional XML-elements missing).
+* The annotation file does not conform to the expected format (e.g.: non-optional elements missing).
   
+#### Pascal-VOC format specifics
 When importing annotations from existing files, the following XML-elements are optional (No tags will be produced as a result of these lines):
 ```xml
 <difficult>0</difficult>
