@@ -72,6 +72,8 @@ An annotation file containing the following data was produced after annotating a
 
 If you choose to export using [YOLO](https://pjreddie.com/darknet/yolo/) format, the annotations will be saved to one `.txt`-file per image which will be given the same name as the corresponding image file. Each of these files contains descriptions for the **rectangular** bounding boxes (one per line) belonging to the image: <p align="center">`<object-class> <x> <y> <width> <height>`</p> Here `x, y, width` and `height` are given relative to the images width and height (i. e. the values are between 0 and 1). `object-class` is an index into a list of category names which are written to a file called `object.data`.
 
+#### Saving annotation in JSON format
+If you choose to export to JSON format, all your created annotations will be save to a single `.json` file of your choosing.
 
 ### Importing annotations
 You can import existing image annotations from a folder containing annotation files in either the Pascal-VOC format or the YOLO format, by clicking
