@@ -30,5 +30,6 @@
   * [Exporting Annotations](Annotations#exporting-annotations)
     * [Saving annotations in Pascal VOC format](Annotations#saving-annotations-in-pascal-voc-format)
     * [Saving annotations in YOLO format](Annotations#saving-annotations-in-yolo-format)
+    * [Saving annotations in JSON format](Annotations#saving-annotations-in-json-format)
   * [Importing annotations](Annotations#importing-annotations)
     * [Pascal VOC format specifics](Annotations#pascal-voc-format-specifics)
