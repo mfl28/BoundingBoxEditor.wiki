@@ -1,5 +1,3 @@
-## Images
-
 ### Opening an image folder
 To open an image folder, click `File` > `Open Folder...` and select the folder which contains the images you want to annotate. The following image formats are supported:
 * JPEG
