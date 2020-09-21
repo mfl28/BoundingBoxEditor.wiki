@@ -1,0 +1,135 @@
+### States
+A bounding box (rectangular or polygonal) can at any given time be in any of the following three states:
+1. __Selected__ (opaque fill and move/resize handles visible):
+   Select a bounding box by either directly clicking on it in the main image panel or by clicking on its corresponding item in the `Annotated objects` tree.
+2. __Highlighted__ (opaque fill): Highlight a bounding box by either hovering directly over it in the main image panel or by hovering over its corresponding item in the `Annotated objects` tree.
+3. Neither selected nor highlighted (transparent fill)
+
+<p align="center">
+  <img src="demo-media/states.png" height=200 />
+  <br>
+  <em>The bounding box states 1 (selected), 2 (highlighted) and 3 (neither)</em>
+</p>
+
+### Hiding and unhiding a bounding box
+To temporarily hide a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Hide` in the context menu. You can also click on the rectangular icon on the box's tree-item to toggle its visibility on and off.
+Another way of hiding the currently selected box is by using the shortcut <kbd>Ctrl</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>H</kbd> on Mac) and unhiding it with <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on Mac). 
+To hide and unhide all bounding boxes at once, use the eye off/on icons on the left side of the main image panel toolbar or use the shortcuts <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> on Mac) and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> on Mac).
+<p><em>Note:</em> Hiding is recursive, if you hide a bounding box, all bounding boxes belonging to its child categories will also be hidden.</p>
+
+### Hiding and unhiding a category
+You can click on the rectangular icon on a category's tree-item to toggle the visibility of all assigned bounding boxes on and off. Alternatively right click the category's tree-item and click `Hide` in the context-menu.
+
+<p align="center">
+  <img src="demo-media/hiding.gif" height=500 />
+  <br>
+  <em>Hiding and unhiding bounding boxes</em>
+</p>
+ 
+### Deleting a bounding box
+To delete a bounding box, either right click the box itself or its corresponding item in the `Annotated objects` tree and then choose `Delete` in the context menu. Alternatively you can use press the <kbd>Delete</kbd>-key to delete the currently selected bounding box.
+<p><em>Note:</em> Deleting is recursive, if you delete a bounding box, all bounding boxes belonging to its child categories will also be deleted.</p>
+
+### Nesting bounding boxes
+The program allows you to nest bounding boxes using the `Annotated objects` tree. In the example below the bounding box corresponding to the object `Nose 1` is made a part of the bounding box corresponding to the object `Face 1` by dragging and dropping its tree item on top of `Face 1` object's tree item.
+<p align="center">
+  <img src="demo-media/boundingboxnesting.gif" height=200 />
+  <br>
+  <em>Nesting and 'unnesting' a bounding box</em>
+</p>
+
+### Nesting categories
+You can also make a whole category (including all its child bounding boxes) a child of a target bounding box by dragging and dropping it on target's corresponding tree item.
+<p align="center">
+  <img src="demo-media/categorynesting.gif" height=200 />
+  <br>
+  <em>Nesting and 'unnesting' a whole category.</em>
+</p>
+
+### Changing the category of an existing bounding box
+You can change the assigned category of an existing bounding box by right-clicking on the box itself or on its corresponding item in the `Annotated objects` tree and clicking on the `Change Category` context-menu entry. A small window pops that lets you choose the new category out of the currently existing categories in the `Categories` panel.
+
+<p align="center">
+  <img src="demo-media/category_change.gif" height=425 />
+  <br>
+  <em>Changing the category of an existing bounding box.</em>
+</p>
+
+### Adding and removing tags to and from a bounding box
+You can tag existing bounding boxes by using the `Tags` panel. To add a new tag to a bounding box, first select it (see Selected state) then click on `New tag` in the `Tags` panel (shortcut <kbd>Ctrl</kbd>+<kbd>T</kbd> (<kbd>Cmd</kbd>+<kbd>T</kbd> on Mac) to focus and type the tag-name. Finally press <kbd>Enter</kbd> to add the new tag to the tag-list of the selected bounding box. Currently, only the following tag-names will be considered when saving or loading annotations to/from files:
+
+* `difficult`
+* `occluded`
+* `truncated`
+* `pose: ...`
+* `action: ...`
+
+
+For bounding boxes with at least one tag, a
+small tag icon will be displayed next to their corresponding tree-item in the `Annotated objects` tree.
+<p><em>Note:</em> Tag-names are case-sensitive and must be unique (Nothing happens if you try to add a tag with an already existing tag-name).</p>
+
+To remove a tag from the tag-list of a bounding box, select the box then click on the `x`-icon next to the tag you want to delete in the `Tags` panel.
+
+<p align="center">
+  <img src="demo-media/tagging.gif" height=425 />
+  <br>
+  <em>Adding and removing tags to and from a bounding box</em>
+</p>
+
+## Shape specific functions - Rectangular Bounding Boxes
+### Drawing a new rectangular bounding box
+To create a new rectangular bounding box, you first have to select the category it should be assigned to in the `Categories` panel, and make sure that you are in `Rectangle Drawing-Mode` (`CTRL-K`). 
+<p align="center">
+  <img src="demo-media/rectangle_drawing_mode.png" height=30 />
+  <br>
+  <em>Rectangle Drawing Mode selected</em>
+</p>
+
+Then draw the bounding box on the image in the main image panel by clicking, dragging and then releasing the primary mouse button. The newly created bounding box will be automatically selected and a corresponding entry in the `Annotated objects` tree will be created.
+
+<p align="center">
+  <img src="demo-media/rectangle_drawing.gif" height=425 />
+  <br>
+  <em>Drawing a rectangular bounding box</em>
+</p>
+
+*Note*: Annotated images can be recognized in the `Images` side-panel by a bold-face image title and a highlighted left border.
+
+### Resizing and moving a rectangular bounding box
+To be able to resize a bounding box, it has to be selected first, then you can drag the resize handles to change the size. To move a bounding box, click inside it, then drag your mouse.
+
+<p align="center">
+  <img src="demo-media/moving_resizing.gif" height=500 />
+  <br>
+  <em>Moving and resizing a bounding box</em>
+</p>
+
+## Shape specific functions - Polygonal Bounding Boxes
+### Drawing a new polygonal bounding box
+To create a new polygonal bounding box, you first have to select the category it should be assigned to in the `Categories` panel, and make sure that you are in `Polygon Drawing-Mode` (`CTRL-P`). 
+<p align="center">
+  <img src="demo-media/polygon_drawing_mode.png" height=25 />
+  <br>
+  <em>Polygon Drawing Mode selected</em>
+</p>
+
+Then create a new polygonal bounding box by subsequently clicking on the image with the primary mouse button to create connected vertices. Notice that the first and currently last vertex are highlighted to indicate that a new vertex will be created between them. Once you are finished, right click anywhere on the image to finalize the polygon.
+A corresponding entry in the `Annotated objects` tree will be created automatically.
+
+<p align="center">
+  <img src="demo-media/polygon_drawing.gif" height=425 />
+  <br>
+  <em>Drawing a polygonal bounding box</em>
+</p>
+
+*Note*: Polygonal bounding boxes cannot be moved as a whole.
+
+### Modifying an existing polygonal box
+After a polygonal box was created you can still modify its shape and add or delete vertices. You may move existing vertices by clicking and dragging them using the primary mouse button. To add new vertices you must first select a path of vertices by middle-clicking on consecutive vertices of the polygon. Then either `SHIFT + Middle-Click` inside the polygon or right click on the polygon and then click the `Add Vertices` entry in the context menu. This will add one new vertex between each pair of selected vertices. To delete selected vertices, either press `SHIFT-DELETE` or use the `Delete Vertices` context menu entry.
+
+<p align="center">
+  <img src="demo-media/polygon_adding_vertices.gif" height=425 />
+  <br>
+  <em>Modifying a polygonal bounding box</em>
+</p>
