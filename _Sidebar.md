@@ -33,3 +33,5 @@
     * [Saving annotations in JSON format](Annotations#saving-annotations-in-json-format)
   * [Importing annotations](Annotations#importing-annotations)
     * [Pascal VOC format specifics](Annotations#pascal-voc-format-specifics)
+* [Predictions](Predictions)
+  * [Torch Serve setup](Predictions#torch-serve-setup)
