@@ -35,3 +35,4 @@
     * [Pascal VOC format specifics](Annotations#pascal-voc-format-specifics)
 * [Predictions](Predictions)
   * [Torch Serve setup](Predictions#torch-serve-setup)
+  * [Configuration](Predictions#configuration)
