@@ -9,4 +9,10 @@ Bounding Box Editor allows you to connect your own [Torch Serve](https://pytorch
 6. Connect Bounding Box Editor to your inference endpoint.
 7. Perform predictions on the remaining (not manually annotated) images and use them as hints to speed up the annotation procedure.
 
-To set up a local Torch Serve server please refer to the instructions at the [Torch Serve Github repository](https://github.com/pytorch/serve/). Configuring the Torch Serve server connection and prediction in Bounding Box Editor is done using the Settings window.
+To set up a local Torch Serve server please refer to the instructions at the [Torch Serve Github repository](https://github.com/pytorch/serve/). Configuring the Torch Serve server connection and prediction settings in Bounding Box Editor is done using the Inference category in the Settings window:
+
+<p align="center">
+  <img src="demo-media/inference_settings.png" height=400 />
+  <br>
+  <em>Inference Settings</em>
+</p>
