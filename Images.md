@@ -6,7 +6,7 @@ To open an image folder, click `File` > `Open Folder...` and select the folder w
 
 
 ### Navigating the images
-To navigate the loaded images, you can either use the navigation buttons on the top of the main image panel, use the shortcut keys <kbd>A</kbd> (previous image) and <kbd>D</kbd> (next image) or you can directly click on images in the `Images` side-panel.
+To navigate the loaded images, you can either use the navigation buttons on the top of the main image panel, use the shortcut keys <kbd>Ctrl-A</kbd> (<kbd>Cmd-A</kbd> on Mac) (previous image) and <kbd>Ctrl-D</kbd> (<kbd>Cmd-D</kbd> on Mac) (next image) or you can directly click on images in the `Images` side-panel.
 
 <p align="center">
   <img src="demo-media/navigationbox.png" height=30 />
