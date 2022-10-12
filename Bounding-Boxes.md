@@ -107,7 +107,12 @@ To be able to resize a bounding box, it has to be selected first, then you can d
 
 ## Shape specific functions - Polygonal Bounding Boxes
 ### Drawing a new polygonal bounding box
-To create a new polygonal bounding box, you first have to select the category it should be assigned to in the `Categories` panel, and make sure that you are in `Polygon Drawing-Mode` (`CTRL-P`). 
+
+There are two methods to create polygonal bounding boxes: You can either successively create the vertices of the polygon by clicking on the image (`Polygon Drawing-Mode`) or you can use the `Freehand Drawing-Mode`.
+
+#### Polygon Drawing-Mode
+
+To create a new polygonal bounding box by vertices-selection, you first have to select the category the polygon should be assigned to in the `Categories` panel, and make sure that you are in `Polygon Drawing-Mode` (`CTRL-P`). 
 <p align="center">
   <img src="demo-media/polygon_drawing_mode.png" height=25 />
   <br>
@@ -125,8 +130,12 @@ A corresponding entry in the `Annotated objects` tree will be created automatica
 
 *Note*: Polygonal bounding boxes cannot be moved as a whole.
 
+#### Freehand Drawing-Mode
+
+To freehand-draw a polygonal box, select the `Freehand Drawing-Mode` (`CTRL-S`) then click and hold the primary mouse-button, then drag to draw the polygon outline. When you are done, release the primary mouse-button and the polygon will be created. Note that by default, a topological simplification algorithm is applied to the vertices in order to remove "redundant" vertices according to some distance tolerance. This tolerance can be changed in the settings (`Settings` > `Editor` > `Simplification tolerance`). The automatic simplification can also be turned off (`Settings` > `Editor` > `Auto-simplify freehand-drawn`). 
+
 ### Modifying an existing polygonal box
-After a polygonal box was created you can still modify its shape and add or delete vertices. You may move existing vertices by clicking and dragging them using the primary mouse button. To add new vertices you must first select a path of vertices by middle-clicking on consecutive vertices of the polygon. Then either `SHIFT + Middle-Click` inside the polygon or right click on the polygon and then click the `Add Vertices` entry in the context menu. This will add one new vertex between each pair of selected vertices. To delete selected vertices, either press `SHIFT-DELETE` or use the `Delete Vertices` context menu entry.
+After a polygonal box was created you can still modify its shape and add or delete vertices. You may move existing vertices by clicking and dragging them using the primary mouse button. To add new vertices you must first select a path of vertices by middle-clicking on consecutive vertices of the polygon. Then either `SHIFT + Middle-Click` inside the polygon or right click on the polygon and then click the `Add Vertices` entry in the context menu. This will add one new vertex between each pair of selected vertices. To delete selected vertices, either press `SHIFT-DELETE` or use the `Delete Vertices` context menu entry. You can simplify a selected polygon (i.e. simplifying its shape by removing vertices) via its context-menu's `Simplify` entry or by using the shortcut `SHIFT-S`. The simplification will be performed using the current settings in `Settings` > `Editor` > `Polygons Section`. You can change the tolerance via the `Simplification tolerance` slider. A lower tolerance leads to less changes of the shape of the polygon (e.g. a tolerance of 0 [lowest setting] means that the simplification will not alter the shape of the polygon but will still remove redundant vertices), a higher tolerance can lead to significant changes in the shape of the polygon. 
 
 <p align="center">
   <img src="demo-media/polygon_adding_vertices.gif" height=425 />
