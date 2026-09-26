@@ -10,6 +10,7 @@ In this user manual you will find descriptions on how to use the application's m
   * [Resetting the image size and re-centering the image](Images#resetting-the-image-size-and-re-centering-the-image)
   * [Setting the default image size mode](Images#setting-the-default-image-size-mode)
   * [Searching image files](Images#searching-image-files)
+  * [Filtering images](Images#filtering-images)
 * [Categories](Categories)
   * [Categories panel](Categories#categories-panel)
   * [Adding and removing a category](Categories#adding-and-removing-a-category)
