@@ -1,5 +1,14 @@
 ### Exporting annotations
-To save all image annotations in your current session click `File` > `Export Annotations`. You can then choose between saving the annotations using the `Pascal-VOC format...` or the `YOLO format...` menu entries. Finally the program will ask you to specify the target folder for the annotation files.
+To save all image annotations in your current session click `File` > `Export Annotations` and choose one of the formats:
+
+| Format | Menu entry | Saved to | Shapes |
+|---|---|---|---|
+| [Pascal VOC](#saving-annotations-in-pascal-voc-format) | `Pascal-VOC format...` | a folder, one XML file per annotated image | boxes and polygons, with nesting and tags |
+| [YOLO](#saving-annotations-in-yolo-format) | `YOLO format...` | a folder, one text file per annotated image, plus `object.data` | boxes and polygons (nested shapes as separate entries) |
+| [JSON](#saving-annotations-in-json-format) | `JSON format...` | a single file | boxes and polygons, with nesting, tags and category colors |
+| [CSV](#saving-annotations-in-csv-format) | `CSV format...` | a single file | boxes only (nested boxes as separate rows) |
+
+For the folder-based formats the program asks for the target folder, for JSON and CSV for the target file. If errors occur while saving, a report lists the affected files.
 
 #### Saving annotations in Pascal VOC format
 If you choose [Pascal-VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format, the annotations will be saved as XML files. For every image that contains at least one bounding box (rectangular or polygonal), exactly one XML file will be created. The filename of annotation files follows the pattern: <p align="center">`<image-filename>_<image-file-extension>_A.xml`</p> For example, the annotation file for an image file `dummy.png` would be named `dummy_png_A.xml`.
@@ -11,7 +20,7 @@ If you choose [Pascal-VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format, the 
   <em>Sample annotation</em>
 </p>
 
-An annotation file containing the following data was produced after annotating a single image with 3 bounding boxes as in the image above and then clicking the `File` > `Save Annotations...` menu-item:
+An annotation file containing the following data was produced after annotating a single image with 3 bounding boxes as in the image above and then exporting it with `File` > `Export Annotations` > `Pascal-VOC format...`:
 ```xml
 <annotation>
     <folder>Samples</folder>
@@ -67,21 +76,79 @@ An annotation file containing the following data was produced after annotating a
 ```
 <p><em>Note:</em> The <code>actions</code> element will only be added if the corresponding bounding box contains at least one <code>action</code> tag. The elements <code>difficult, truncated, occluded</code> and <code>pose</code> however will always be added and their values set to defaults ('0' for the first three, 'Unspecified' for the latter) if the corresponding tag was not assigned to the bounding box.</p>
 
-#### Saving annotations in YOLO format
-**_Important_:** Only rectangular bounding boxes are exported when using YOLO format because (to my knowledge) the YOLO object detection system cannot handle general polygonal boxes. Also, object tags are not supported by the YOLO format and will simply be ignored during the export.
+Polygonal bounding boxes are saved with a `polygon` element instead of `bndbox`, which lists the vertices' absolute image coordinates in order:
+```xml
+<polygon>
+    <x>1736.42</x>
+    <y>818.8</y>
+    <x>1732.89</x>
+    <y>949.39</y>
+    ...
+</polygon>
+```
 
-If you choose to export using [YOLO](https://pjreddie.com/darknet/yolo/) format, the annotations will be saved to one `.txt`-file per image which will be given the same name as the corresponding image file. Each of these files contains descriptions for the **rectangular** bounding boxes (one per line) belonging to the image: <p align="center">`<object-class> <x> <y> <width> <height>`</p> Here `x, y, width` and `height` are given relative to the images width and height (i. e. the values are between 0 and 1). `object-class` is an index into a list of category names which are written to a file called `object.data`.
+#### Saving annotations in YOLO format
+If you choose to export using [YOLO](https://docs.ultralytics.com/datasets/) format, the annotations will be saved to one `.txt`-file per image which will be given the same name as the corresponding image file (without its extension). Each line describes one bounding box:
+* a **rectangular** box as <p align="center">`<object-class> <x-center> <y-center> <width> <height>`</p>
+* a **polygonal** box in YOLO's segmentation format as <p align="center">`<object-class> <x1> <y1> <x2> <y2> ...`</p>
+
+All coordinates are given relative to the image's width and height (i.e. the values are between 0 and 1). `object-class` is an index into the list of category names, which is written to a file called `object.data` (one name per line). Nested bounding boxes are saved as separate lines, and tags are not supported by the format.
+
+For example:
+```
+0 0.497002 0.519272 0.084716 0.513919
+2 0.474129 0.164347 0.035581 0.245182
+3 0.75 0.5 0.8 0.6 0.82 0.4
+```
+
+> [!NOTE]
+> Because the annotation files are named after the image files without their extension, images such as `a.jpg` and `a.png` would get the same annotation file. Such images are reported as errors instead of overwriting each other's annotations.
 
 #### Saving annotations in JSON format
-If you choose to export to JSON format, all your created annotations will be save to a single `.json` file of your choosing.
+If you choose to export to JSON format, all annotations will be saved to a single `.json` file of your choosing. It contains one entry per annotated image with the image's details and its objects. Coordinates are relative to the image's width and height; nested objects are listed in `parts`:
+```json
+[
+  {
+    "image": {
+      "fileName": "austin-neill-685084-unsplash.jpg",
+      "details": { "folderName": "1", "width": 3854.0, "height": 2033.0, "depth": 3 }
+    },
+    "objects": [
+      {
+        "polygon": [0.45055, 0.402755, 0.449634, 0.46699, ...],
+        "category": { "name": "Boat", "color": "#C31D8F" },
+        "tags": [],
+        "parts": [
+          {
+            "bndbox": { "minX": 0.471064, "minY": 0.773281, "maxX": 0.521103, "maxY": 0.816291 },
+            "category": { "name": "Boat", "color": "#C31D8F" },
+            "tags": ["pose: right"],
+            "parts": []
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+#### Saving annotations in CSV format
+If you choose to export to CSV format, the rectangular bounding boxes of all images are saved to a single `.csv` file (the format used by e.g. the TensorFlow Object Detection API). Each row describes one box, with absolute pixel coordinates:
+```csv
+filename,width,height,class,xmin,ymin,xmax,ymax
+"nico-bhlr-1067059-unsplash.jpg",6000,4000,Surfboard,2976,1006,3750,3674
+"nico-bhlr-1067059-unsplash.jpg",6000,4000,Surfboard,2098,907,2791,3741
+```
+Nested boxes are saved as separate rows. Polygonal boxes and tags are not supported by the format and are skipped.
 
 ### Importing annotations
-You can import existing image annotations from a folder containing annotation files in either the Pascal-VOC format or the YOLO format, by clicking
-`File` > `Import Annotations` > `Pascal-VOC format.../YOLO format...` and selecting the import-directory. If errors occur during the import-process, a dialog window will be displayed, showing you the files which could not be imported as well as a description of the errors. Some of the errors that could occur while loading an annotation from a file include:
+You can import existing image annotations with `File` > `Import Annotations` and one of the formats above. Pascal VOC and YOLO annotations are imported from a folder containing the annotation files, JSON and CSV annotations from a single file. Imported annotations are added to the existing ones, and categories that don't exist yet are created.
+
+If errors occur during the import-process, a dialog window will be displayed, showing you the files (or entries) which could not be imported as well as a description of the errors. Some of the errors that could occur while loading an annotation include:
 * The annotation file could not be opened.
 * The file contains data of an annotation to an image file which is not currently loaded in the application.
 * The annotation file does not conform to the expected format (e.g.: non-optional elements missing).
-  
+
 #### Pascal-VOC format specifics
 When importing annotations from existing files, the following XML-elements are optional (No tags will be produced as a result of these lines):
 ```xml
@@ -91,7 +158,13 @@ When importing annotations from existing files, the following XML-elements are o
 <truncated>0</truncated>
 <actions></actions>
 ```
-All other elements occurring in the sample annotation XML-output are mandatory. Importing an XML-file with any missing mandatory elements will result in an error.
+All other elements occurring in the sample annotation XML-output are mandatory. Importing an XML-file with any missing mandatory elements will result in an error. Each `object` (and `part`) needs either a `bndbox` or a `polygon` element, but not both.
 <p><em>Note:</em> Some annotation files, such as those contained in the 
 <a href="http://host.robots.ox.ac.uk/pascal/VOC/voc2012/">Pascal VOC 2012 dataset</a>, may contain additional XML-elements e.g.: 
 <code> source, database, image, segmented ...</code> - currently these elements are ignored.</p>
+
+#### YOLO format specifics
+The import folder must contain the `object.data` file with the category names. An annotation file is assigned to the loaded image with the same name (ignoring the extension); if there is no such image, or more than one, the file is reported as an error. Lines with 4 coordinates are imported as rectangular boxes, lines with 6 or more coordinates as polygons. Coordinates that are outside the image by less than 0.000001 (e.g. due to rounding by other tools) are accepted and moved to the image border.
+
+#### CSV format specifics
+The file must contain the header row shown above. Rows referring to images that are not currently loaded are reported as errors. New categories are created with random colors.
