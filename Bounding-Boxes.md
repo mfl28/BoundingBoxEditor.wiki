@@ -181,3 +181,32 @@ After a polygonal box was created you can still modify its shape and add or dele
   <br>
   <em>Modifying a polygonal bounding box</em>
 </p>
+
+## Shape specific functions - Pixel masks
+> [!NOTE]
+> New in the next release.
+
+A mask marks the exact pixels of an object (instance segmentation), e.g. to create training data for segmentation models. Like boxes and polygons, a mask belongs to a category and appears in the `Objects` tree; it can be selected (by clicking one of its pixels), hidden, deleted, copied and pasted, moved (by dragging it or with the arrow keys), nested, tagged, and saved as an image. Undo and redo cover all changes. The [object preview](#object-preview) and [saving as an image](#saving-a-bounding-box-as-an-image) show only the mask's pixels.
+
+<p align="center">
+  <img src="demo-media/masks.png" width=900 />
+  <br>
+  <em>Two masks in the mask drawing mode (the upper one selected), with the mask tools in the toolbar</em>
+</p>
+
+Masks can be saved and loaded in the [COCO](Annotations#saving-annotations-in-coco-format) and [PNG mask](Annotations#saving-annotations-as-png-masks) formats; the other formats can't contain masks.
+
+### Painting a mask
+Select the category of the object in the `Categories` panel and the `Mask Drawing-Mode` (<kbd>Ctrl</kbd>+<kbd>4</kbd>, <kbd>Cmd</kbd>+<kbd>4</kbd> on Mac). Then paint the object with the primary mouse button; a circle under the pointer shows the brush. A stroke paints
+* into the selected mask, if it has the selected category (so that you can continue the mask you last painted);
+* otherwise, into the mask of the selected category under the pointer;
+* otherwise, it starts a new mask.
+
+To start a new mask next to or on top of an existing one of the same category, click the `+` button in the toolbar or press <kbd>N</kbd> before painting.
+
+Change the brush size with the slider in the toolbar or with <kbd>[</kbd> and <kbd>]</kbd>. The size is measured on the screen, so zoom in to paint fine details. You can zoom and pan while painting; the stroke goes on where the pointer is afterwards.
+
+### Erasing
+Hold <kbd>Shift</kbd> while painting, or switch on the eraser in the toolbar (<kbd>E</kbd>), to erase from the selected mask or, if none is selected, from the mask under the pointer. A mask that is erased completely is removed.
+
+<p><em>Note:</em> In the mask drawing mode, strokes over other shapes paint instead of selecting them. To select or move a shape there, use the <code>Objects</code> tree, or switch to another drawing mode.</p>

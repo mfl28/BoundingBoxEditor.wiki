@@ -7,8 +7,12 @@ To save all image annotations in your current session click `File` > `Export Ann
 | [YOLO](#saving-annotations-in-yolo-format) | `YOLO format...` | a folder, one text file per annotated image, plus `object.data` | boxes and polygons (nested shapes as separate entries) |
 | [JSON](#saving-annotations-in-json-format) | `JSON format...` | a single file | boxes and polygons, with nesting, tags and category colors |
 | [CSV](#saving-annotations-in-csv-format) | `CSV format...` | a single file | boxes only (nested boxes as separate rows) |
+| [COCO](#saving-annotations-in-coco-format) (new in the next release) | `COCO format...` | a single file | boxes, polygons and masks (nested shapes as separate entries) |
+| [PNG masks](#saving-annotations-as-png-masks) (new in the next release) | `PNG masks...` | a folder with two mask images per annotated image | masks and polygons (filled) |
 
-For the folder-based formats the program asks for the target folder, for JSON and CSV for the target file. If errors occur while saving, a report lists the affected files.
+For the folder-based formats the program asks for the target folder, for JSON, CSV and COCO for the target file. If errors occur while saving, a report lists the affected files.
+
+[Masks](Bounding-Boxes#shape-specific-functions---pixel-masks) can only be saved in the COCO and PNG mask formats. The other formats leave them out (together with shapes nested in them), and the report after saving says how many were not saved.
 
 #### Saving annotations in Pascal VOC format
 If you choose [Pascal-VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format, the annotations will be saved as XML files. For every image that contains at least one bounding box (rectangular or polygonal), exactly one XML file will be created. The filename of annotation files follows the pattern: <p align="center">`<image-filename>_<image-file-extension>_A.xml`</p> For example, the annotation file for an image file `dummy.png` would be named `dummy_png_A.xml`.
@@ -141,8 +145,30 @@ filename,width,height,class,xmin,ymin,xmax,ymax
 ```
 Nested boxes are saved as separate rows. Polygonal boxes and tags are not supported by the format and are skipped.
 
+#### Saving annotations in COCO format
+> [!NOTE]
+> New in the next release.
+
+The [COCO](https://cocodataset.org/#format-data) format is the common format for instance segmentation (used e.g. by Detectron2, MMDetection and torchvision). All annotations are saved to a single `.json` file with the lists `images`, `categories` and `annotations`:
+* boxes are saved as `bbox` (`[x, y, width, height]` in pixels);
+* polygons as a polygon `segmentation` (`[[x1, y1, x2, y2, ...]]`);
+* masks as a compressed run-length `segmentation` (`{"size": [height, width], "counts": "..."}`), as written by [pycocotools](https://github.com/cocodataset/cocoapi).
+
+Nested shapes are saved as separate annotations, and tags are not saved. Each category also gets a `color` field (not part of COCO; other tools ignore it), so that the colors are kept when the file is imported again.
+
+#### Saving annotations as PNG masks
+> [!NOTE]
+> New in the next release.
+
+PNG masks follow the layout of Pascal VOC's segmentation data. The chosen folder receives
+* `SegmentationObject/<image name>.png`: for each pixel, the number of the object it belongs to (1, 2, ...);
+* `SegmentationClass/<image name>.png`: for each pixel, the number of the object's category;
+* `classes.txt`: the category names, one per line (line 1 is category 1).
+
+0 is the background. The images use Pascal VOC's color palette, so they can be viewed as they are. Masks are saved as they are and polygons are filled; boxes are left out (the report after saving says how many). Where objects overlap, a pixel belongs to the one saved later, e.g. a nested object. An image can contain at most 254 objects and 254 categories.
+
 ### Importing annotations
-You can import existing image annotations with `File` > `Import Annotations` and one of the formats above. Pascal VOC and YOLO annotations are imported from a folder containing the annotation files, JSON and CSV annotations from a single file. Imported annotations are added to the existing ones, and categories that don't exist yet are created.
+You can import existing image annotations with `File` > `Import Annotations` and one of the formats above. Pascal VOC, YOLO and PNG mask annotations are imported from a folder, JSON, CSV and COCO annotations from a single file. Imported annotations are added to the existing ones, and categories that don't exist yet are created.
 
 If errors occur during the import-process, a dialog window will be displayed, showing you the files (or entries) which could not be imported as well as a description of the errors. Some of the errors that could occur while loading an annotation include:
 * The annotation file could not be opened.
@@ -168,3 +194,15 @@ The import folder must contain the `object.data` file with the category names. A
 
 #### CSV format specifics
 The file must contain the header row shown above. Rows referring to images that are not currently loaded are reported as errors. New categories are created with random colors.
+
+#### COCO format specifics
+> [!NOTE]
+> New in the next release.
+
+An annotation without a `segmentation` is imported as a box, one with a single polygon as a polygon, and one with several polygons (an object in several parts) as a mask. Run-length masks are read both compressed and uncompressed (as used for `iscrowd` annotations); their `size` must match the image's size in the file's `images` list. Images are matched by file name. Invalid images, categories and annotations are reported, and the rest is imported.
+
+#### PNG mask specifics
+> [!NOTE]
+> New in the next release.
+
+The import folder must contain `classes.txt` and the `SegmentationClass` folder. Each object number in an object mask becomes a mask, with the category that most of its pixels have in the category mask. Without a `SegmentationObject` folder, each category in a category mask becomes one mask. Mask files are assigned to the loaded image with the same name (ignoring the extension). The masks must be indexed or grayscale PNGs; pixels with the value 255 (Pascal VOC's "void" border) are ignored.

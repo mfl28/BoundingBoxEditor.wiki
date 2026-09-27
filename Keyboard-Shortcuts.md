@@ -22,6 +22,7 @@ On Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> and <kbd>Option</kbd> inst
 | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Rectangle drawing mode |
 | <kbd>Ctrl</kbd>+<kbd>2</kbd> | Polygon drawing mode |
 | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Freehand drawing mode |
+| <kbd>Ctrl</kbd>+<kbd>4</kbd> | Mask drawing mode – new in the next release |
 | <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Undo (while drawing a polygon: remove the last vertex) |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> | Redo |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy the selected bounding box – new in the next release |
@@ -34,6 +35,16 @@ On Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd> and <kbd>Option</kbd> inst
 | <kbd>Shift</kbd>+<kbd>Delete</kbd> | Remove the selected vertices of a polygon |
 | <kbd>Shift</kbd> + middle-click inside a polygon | Add vertices between the selected vertices |
 | <kbd>Shift</kbd>+<kbd>S</kbd> | Simplify the selected polygon |
+
+### Mask drawing mode
+New in the next release.
+
+| Shortcut | Action |
+|---|---|
+| <kbd>Shift</kbd> + drag | Erase |
+| <kbd>E</kbd> | Switch the eraser on and off |
+| <kbd>N</kbd> | Start a new mask with the next stroke |
+| <kbd>[</kbd> / <kbd>]</kbd> | Make the brush smaller / larger |
 
 ### Visibility
 | Shortcut | Action |
