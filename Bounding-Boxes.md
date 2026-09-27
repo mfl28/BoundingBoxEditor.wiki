@@ -11,6 +11,12 @@ A bounding box (rectangular or polygonal) can at any given time be in any of the
   <em>The bounding box states 1 (selected), 2 (highlighted) and 3 (neither)</em>
 </p>
 
+### Category labels
+> [!NOTE]
+> New in the next release.
+
+To see the category of each bounding box directly in the image, switch on `Settings` > `Editor` > `Show category labels`. The category name is then shown at each bounding box in the color of its category. Labels are hidden together with their bounding box and always stay within the image.
+
 ### Hiding and unhiding a bounding box
 To temporarily hide a bounding box, either right click the box itself or its corresponding item in the `Objects` tree and then choose `Hide` in the context menu. You can also click on the rectangular icon on the box's tree-item to toggle its visibility on and off.
 Another way of hiding the currently selected box is by using the shortcut <kbd>Ctrl</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>H</kbd> on Mac) and unhiding it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> on Mac; in version 3.0.0 and earlier <kbd>Ctrl</kbd>+<kbd>V</kbd>). 

@@ -6,6 +6,8 @@ To open an image folder, click `File` > `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>O
 
 Alternatively, you can also just drag and drop a folder into the program to load the contained images.
 
+`File` > `Open Recent` (new in the next release) lists the last eight opened image folders, most recent first, and reopens a folder with one click. The list is kept when you close the program; `Clear Recent` empties it. If a listed folder no longer exists, a message is shown and it is removed from the list.
+
 > [!NOTE]
 > The program ignores `.txt`, `.json`, `.data`, and `.xml` files present in the image folder (supporting the case where annotation files are placed alongside image files). For other files that cannot be loaded as images an error report will be shown after file parsing completes.
 
