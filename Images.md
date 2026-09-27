@@ -1,5 +1,5 @@
 ### Opening an image folder
-To open an image folder, click `File` > `Open Folder...` and select the folder which contains the images you want to annotate. The following image formats are supported:
+To open an image folder, click `File` > `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Cmd</kbd>+<kbd>O</kbd> on Mac; new in the next release) and select the folder which contains the images you want to annotate. The following image formats are supported:
 * JPEG
 * PNG
 * BMP
@@ -46,13 +46,7 @@ The `Images` side-panel can be shown and hidden with the `View` > `Show Images P
 You can search image files in the `Search File` text-field at the top of the right side-panel (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>F</kbd> on Mac) to focus the file search-field).
 As you type, the `Images` side-panel only shows the files whose name contains the typed text (ignoring upper and lower case), and the first of them is opened. Press <kbd>Enter</kbd> to leave the search field and keep the search, or <kbd>Esc</kbd> to clear it.
 
-> [!NOTE]
-> New in the next release. Previously, the search only jumped to the first file whose name started with the typed text.
-
 ### Filtering images
-> [!NOTE]
-> New in the next release.
-
 Click the filter icon next to the `Search File` field to only show some of the images:
 * **Status:** `All`, `Annotated` (images with at least one bounding shape) or `Not annotated`.
 * **Categories:** only images that contain objects of the checked categories (nested objects count too). With `Any`, an image needs an object of at least one checked category; with `All`, it needs objects of every checked category.

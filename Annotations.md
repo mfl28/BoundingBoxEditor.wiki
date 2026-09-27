@@ -1,5 +1,5 @@
 ### Exporting annotations
-To save all image annotations in your current session click `File` > `Export Annotations` and choose one of the formats:
+To save all image annotations in your current session click `File` > `Export Annotations` and choose one of the formats. `File` > `Export as <format>...` (<kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Cmd</kbd>+<kbd>S</kbd> on Mac; new in the next release) exports again in the most recently used format:
 
 | Format | Menu entry | Saved to | Shapes |
 |---|---|---|---|

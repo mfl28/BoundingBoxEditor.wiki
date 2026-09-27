@@ -16,8 +16,6 @@ To set up a local TorchServe server please refer to the instructions at the [Tor
 ```
 
 ### LitServe setup
-> [!NOTE]
-> New in the next release.
 
 LitServe does not prescribe a request or response format, so the server's `LitAPI` has to use the one Bounding Box Editor expects:
 * **Request:** the image is uploaded as a file in the multipart form field `data`.

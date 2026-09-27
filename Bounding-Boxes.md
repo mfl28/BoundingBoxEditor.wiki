@@ -13,7 +13,7 @@ A bounding box (rectangular or polygonal) can at any given time be in any of the
 
 ### Hiding and unhiding a bounding box
 To temporarily hide a bounding box, either right click the box itself or its corresponding item in the `Objects` tree and then choose `Hide` in the context menu. You can also click on the rectangular icon on the box's tree-item to toggle its visibility on and off.
-Another way of hiding the currently selected box is by using the shortcut <kbd>Ctrl</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>H</kbd> on Mac) and unhiding it with <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on Mac). 
+Another way of hiding the currently selected box is by using the shortcut <kbd>Ctrl</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>H</kbd> on Mac) and unhiding it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> on Mac; in version 3.0.0 and earlier <kbd>Ctrl</kbd>+<kbd>V</kbd>). 
 To hide and unhide all bounding boxes at once, use the eye off/on icons on the left side of the main image panel toolbar, the `Hide all` and `Show all` context-menu entries, or the shortcuts <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>H</kbd> on Mac) and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>V</kbd> on Mac).
 To hide all bounding boxes except the selected one, use the `Hide others` context-menu entry or the shortcut <kbd>Shift</kbd>+<kbd>H</kbd>.
 <p><em>Note:</em> Hiding is recursive, if you hide a bounding box, all bounding boxes belonging to its child categories will also be hidden.</p>
@@ -32,9 +32,6 @@ To delete a bounding box, either right click the box itself or its corresponding
 <p><em>Note:</em> Deleting is recursive, if you delete a bounding box, all bounding boxes belonging to its child categories will also be deleted.</p>
 
 ### Undoing and redoing changes
-> [!NOTE]
-> New in the next release.
-
 Changes to the bounding boxes of an image can be undone with `Edit` > `Undo` or <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> on Mac) and redone with `Edit` > `Redo` or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on Mac). This covers all kinds of changes: drawing, moving, resizing, editing vertices, deleting, simplifying, nesting, changing categories and tags, and predictions. After undoing or redoing a step, the affected bounding box is selected, so its handles (or a polygon's vertices) are shown.
 
 <p align="center">
@@ -47,6 +44,18 @@ Changes to the bounding boxes of an image can be undone with `Edit` > `Undo` or 
 * While a polygon is being drawn, undo removes its most recently placed vertex; once no vertices are left, the unfinished polygon is removed.
 * Making a new change after undoing discards the steps that could have been redone.
 * If a category was deleted after its last bounding box was, undoing brings the category back together with the bounding box.
+
+### Copying and pasting a bounding box
+> [!NOTE]
+> New in the next release.
+
+To copy the selected bounding box, press <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>Cmd</kbd>+<kbd>C</kbd> on Mac). <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on Mac) pastes a copy of it, including its nested bounding boxes and its tags, into the shown image and selects it. The copy is placed at the same position relative to the image, so you can, for example, copy a box and paste it into the next image, even if that image has a different size. Pasting can be undone.
+
+### Moving a bounding box with the keyboard
+> [!NOTE]
+> New in the next release.
+
+The arrow keys move the selected bounding box by one pixel of the image, <kbd>Shift</kbd> + arrow keys by ten pixels. Like other changes, this can be undone.
 
 ### Nesting bounding boxes
 The program allows you to nest bounding boxes using the `Objects` tree. In the example below the bounding box corresponding to the object `Nose 1` is made a part of the bounding box corresponding to the object `Face 1` by dragging and dropping its tree item on top of `Face 1` object's tree item.
@@ -143,7 +152,7 @@ To create a new polygonal bounding box by vertices-selection, you first have to 
   <em>Polygon Drawing Mode selected</em>
 </p>
 
-Then create a new polygonal bounding box by subsequently clicking on the image with the primary mouse button to create connected vertices. Notice that the first and currently last vertex are highlighted to indicate that a new vertex will be created between them. Once you are finished, right click anywhere on the image to finalize the polygon. While drawing, <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> on Mac) removes the most recently placed vertex (new in the next release).
+Then create a new polygonal bounding box by subsequently clicking on the image with the primary mouse button to create connected vertices. Notice that the first and currently last vertex are highlighted to indicate that a new vertex will be created between them. Once you are finished, right click anywhere on the image to finalize the polygon. While drawing, <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> on Mac) removes the most recently placed vertex.
 A corresponding entry in the `Objects` tree will be created automatically.
 
 <p align="center">
