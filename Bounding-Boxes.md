@@ -12,9 +12,6 @@ A bounding box (rectangular or polygonal) can at any given time be in any of the
 </p>
 
 ### Category labels
-> [!NOTE]
-> New in the next release.
-
 To see the category of each bounding box directly in the image, switch on `Settings` > `Editor` > `Show category labels`. The category name is then shown at each bounding box in the color of its category. Labels are hidden together with their bounding box and always stay within the image.
 
 ### Hiding and unhiding a bounding box
@@ -52,15 +49,9 @@ Changes to the bounding boxes of an image can be undone with `Edit` > `Undo` or 
 * If a category was deleted after its last bounding box was, undoing brings the category back together with the bounding box.
 
 ### Copying and pasting a bounding box
-> [!NOTE]
-> New in the next release.
-
 To copy the selected bounding box, press <kbd>Ctrl</kbd>+<kbd>C</kbd> (<kbd>Cmd</kbd>+<kbd>C</kbd> on Mac). <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on Mac) pastes a copy of it, including its nested bounding boxes and its tags, into the shown image and selects it. The copy is placed at the same position relative to the image, so you can, for example, copy a box and paste it into the next image, even if that image has a different size. Pasting can be undone.
 
 ### Moving a bounding box with the keyboard
-> [!NOTE]
-> New in the next release.
-
 The arrow keys move the selected bounding box by one pixel of the image, <kbd>Shift</kbd> + arrow keys by ten pixels. Like other changes, this can be undone.
 
 ### Nesting bounding boxes
@@ -183,9 +174,6 @@ After a polygonal box was created you can still modify its shape and add or dele
 </p>
 
 ## Shape specific functions - Pixel masks
-> [!NOTE]
-> New in the next release.
-
 A mask marks the exact pixels of an object (instance segmentation), e.g. to create training data for segmentation models. Like boxes and polygons, a mask belongs to a category and appears in the `Objects` tree; it can be selected (by clicking one of its pixels), hidden, deleted, copied and pasted, moved (by dragging it or with the arrow keys), nested, tagged, and saved as an image. Undo and redo cover all changes. The [object preview](#object-preview) and [saving as an image](#saving-a-bounding-box-as-an-image) show only the mask's pixels.
 
 <p align="center">

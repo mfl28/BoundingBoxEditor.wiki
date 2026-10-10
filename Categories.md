@@ -23,7 +23,4 @@ You can search categories by their name using the `Search Category` text-field a
 (shortcut: <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>Cmd</kbd>+<kbd>F</kbd> on Mac) to focus). Categories are searched as you type and the first category that starts with the typed sequence of letters will be selected automatically.
 
 ### Selecting a category with the number keys
-> [!NOTE]
-> New in the next release.
-
 The keys <kbd>1</kbd> to <kbd>9</kbd> (also on the numeric keypad) select the first to ninth category in the `Categories` panel, so you can switch the category for the next bounding box without using the mouse.

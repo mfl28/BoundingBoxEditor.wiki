@@ -1,5 +1,5 @@
 ### Exporting annotations
-To save all image annotations in your current session click `File` > `Export Annotations` and choose one of the formats. `File` > `Export as <format>...` (<kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Cmd</kbd>+<kbd>S</kbd> on Mac; new in the next release) exports again in the most recently used format:
+To save all image annotations in your current session click `File` > `Export Annotations` and choose one of the formats. `File` > `Export as <format>...` (<kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Cmd</kbd>+<kbd>S</kbd> on Mac) exports again in the most recently used format:
 
 | Format | Menu entry | Saved to | Shapes |
 |---|---|---|---|
@@ -7,8 +7,8 @@ To save all image annotations in your current session click `File` > `Export Ann
 | [YOLO](#saving-annotations-in-yolo-format) | `YOLO format...` | a folder, one text file per annotated image, plus `object.data` | boxes and polygons (nested shapes as separate entries) |
 | [JSON](#saving-annotations-in-json-format) | `JSON format...` | a single file | boxes and polygons, with nesting, tags and category colors |
 | [CSV](#saving-annotations-in-csv-format) | `CSV format...` | a single file | boxes only (nested boxes as separate rows) |
-| [COCO](#saving-annotations-in-coco-format) (new in the next release) | `COCO format...` | a single file | boxes, polygons and masks (nested shapes as separate entries) |
-| [PNG masks](#saving-annotations-as-png-masks) (new in the next release) | `PNG masks...` | a folder with two mask images per annotated image | masks and polygons (filled) |
+| [COCO](#saving-annotations-in-coco-format) | `COCO format...` | a single file | boxes, polygons and masks (nested shapes as separate entries) |
+| [PNG masks](#saving-annotations-as-png-masks) | `PNG masks...` | a folder with two mask images per annotated image | masks and polygons (filled) |
 
 For the folder-based formats the program asks for the target folder, for JSON, CSV and COCO for the target file. If errors occur while saving, a report lists the affected files.
 
@@ -146,9 +146,6 @@ filename,width,height,class,xmin,ymin,xmax,ymax
 Nested boxes are saved as separate rows. Polygonal boxes and tags are not supported by the format and are skipped.
 
 #### Saving annotations in COCO format
-> [!NOTE]
-> New in the next release.
-
 The [COCO](https://cocodataset.org/#format-data) format is the common format for instance segmentation (used e.g. by Detectron2, MMDetection and torchvision). All annotations are saved to a single `.json` file with the lists `images`, `categories` and `annotations`:
 * boxes are saved as `bbox` (`[x, y, width, height]` in pixels);
 * polygons as a polygon `segmentation` (`[[x1, y1, x2, y2, ...]]`);
@@ -157,9 +154,6 @@ The [COCO](https://cocodataset.org/#format-data) format is the common format for
 Nested shapes are saved as separate annotations, and tags are not saved. Each category also gets a `color` field (not part of COCO; other tools ignore it), so that the colors are kept when the file is imported again.
 
 #### Saving annotations as PNG masks
-> [!NOTE]
-> New in the next release.
-
 PNG masks follow the layout of Pascal VOC's segmentation data. The chosen folder receives
 * `SegmentationObject/<image name>.png`: for each pixel, the number of the object it belongs to (1, 2, ...);
 * `SegmentationClass/<image name>.png`: for each pixel, the number of the object's category;
@@ -196,13 +190,7 @@ The import folder must contain the `object.data` file with the category names. A
 The file must contain the header row shown above. Rows referring to images that are not currently loaded are reported as errors. New categories are created with random colors.
 
 #### COCO format specifics
-> [!NOTE]
-> New in the next release.
-
 An annotation without a `segmentation` is imported as a box, one with a single polygon as a polygon, and one with several polygons (an object in several parts) as a mask. Run-length masks are read both compressed and uncompressed (as used for `iscrowd` annotations); their `size` must match the image's size in the file's `images` list. Images are matched by file name. Invalid images, categories and annotations are reported, and the rest is imported.
 
 #### PNG mask specifics
-> [!NOTE]
-> New in the next release.
-
 The import folder must contain `classes.txt` and the `SegmentationClass` folder. Each object number in an object mask becomes a mask, with the category that most of its pixels have in the category mask. Without a `SegmentationObject` folder, each category in a category mask becomes one mask. Mask files are assigned to the loaded image with the same name (ignoring the extension). The masks must be indexed or grayscale PNGs; pixels with the value 255 (Pascal VOC's "void" border) are ignored.

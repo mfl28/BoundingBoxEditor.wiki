@@ -10,7 +10,7 @@ Open the settings window with `File` > `Settings` or <kbd>Ctrl</kbd>+<kbd>,</kbd
 
 * **Auto-simplify freehand-drawn:** simplifies polygons drawn in `Freehand Drawing-Mode` automatically when you finish drawing them (see [Freehand Drawing-Mode](Bounding-Boxes#freehand-drawing-mode)).
 * **Simplification tolerance:** how much the shape of a polygon may change when it is simplified, automatically or with `Simplify` (see [Modifying an existing polygonal box](Bounding-Boxes#modifying-an-existing-polygonal-box)).
-* **Show category labels** (new in the next release): shows the name of its category at each bounding box in the main image panel, in the category's color (see [Category labels](Bounding-Boxes#category-labels)). Off by default.
+* **Show category labels**: shows the name of its category at each bounding box in the main image panel, in the category's color (see [Category labels](Bounding-Boxes#category-labels)). Off by default.
 
 ### Inference
 The connection to your inference server and the prediction settings, see [Predictions](Predictions#configuration).

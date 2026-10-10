@@ -1,12 +1,12 @@
 ### Opening an image folder
-To open an image folder, click `File` > `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Cmd</kbd>+<kbd>O</kbd> on Mac; new in the next release) and select the folder which contains the images you want to annotate. The following image formats are supported:
+To open an image folder, click `File` > `Open Folder...` (<kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Cmd</kbd>+<kbd>O</kbd> on Mac) and select the folder which contains the images you want to annotate. The following image formats are supported:
 * JPEG
 * PNG
 * BMP
 
 Alternatively, you can also just drag and drop a folder into the program to load the contained images.
 
-`File` > `Open Recent` (new in the next release) lists the last eight opened image folders, most recent first, and reopens a folder with one click. The list is kept when you close the program; `Clear Recent` empties it. If a listed folder no longer exists, a message is shown and it is removed from the list.
+`File` > `Open Recent` lists the last eight opened image folders, most recent first, and reopens a folder with one click. The list is kept when you close the program; `Clear Recent` empties it. If a listed folder no longer exists, a message is shown and it is removed from the list.
 
 > [!NOTE]
 > The program ignores `.txt`, `.json`, `.data`, and `.xml` files present in the image folder (supporting the case where annotation files are placed alongside image files). For other files that cannot be loaded as images an error report will be shown after file parsing completes.
