@@ -182,7 +182,7 @@ A mask marks the exact pixels of an object (instance segmentation), e.g. to crea
   <em>Two masks in the mask drawing mode (the upper one selected), with the mask tools in the toolbar</em>
 </p>
 
-Masks can be saved and loaded in the [COCO](Annotations#saving-annotations-in-coco-format) and [PNG mask](Annotations#saving-annotations-as-png-masks) formats; the other formats can't contain masks.
+Masks can be saved and loaded in the [JSON](Annotations#saving-annotations-in-json-format) (new in the next release), [COCO](Annotations#saving-annotations-in-coco-format) and [PNG mask](Annotations#saving-annotations-as-png-masks) formats; the other formats can't contain masks.
 
 ### Painting a mask
 Select the category of the object in the `Categories` panel and the `Mask Drawing-Mode` (<kbd>Ctrl</kbd>+<kbd>4</kbd>, <kbd>Cmd</kbd>+<kbd>4</kbd> on Mac). Then paint the object with the primary mouse button; a circle under the pointer shows the brush. A stroke paints

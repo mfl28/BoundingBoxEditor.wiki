@@ -48,6 +48,7 @@
     * [CSV format specifics](Annotations#csv-format-specifics)
     * [COCO format specifics](Annotations#coco-format-specifics)
     * [PNG mask specifics](Annotations#png-mask-specifics)
+  * [Automatic saving](Annotations#automatic-saving)
 * [Predictions](Predictions)
   * [TorchServe setup](Predictions#torchserve-setup)
   * [LitServe setup](Predictions#litserve-setup)
