@@ -11,7 +11,7 @@ Alternatively, you can also just drag and drop a folder into the program to load
 > [!NOTE]
 > The program ignores `.txt`, `.json`, `.data`, and `.xml` files present in the image folder (supporting the case where annotation files are placed alongside image files). For other files that cannot be loaded as images an error report will be shown after file parsing completes.
 
-Opening a new folder replaces the current annotations. If categories exist, the program first asks whether they should be kept for the new folder (`Keep existing categories?`). If there are unsaved annotations, it then asks whether you want to save them before the new folder is opened. If the folder has [automatically saved annotations](Annotations#automatic-saving) that weren't exported (new in the next release), the program asks whether to restore them.
+Opening a new folder replaces the current annotations. If categories exist, the program first asks whether they should be kept for the new folder (`Keep existing categories?`). If there are unsaved annotations, it then asks whether you want to save them before the new folder is opened. If the folder has [automatically saved annotations](Annotations#automatic-saving) that weren't exported, the program asks whether to restore them.
 
 JPEG images are displayed according to the orientation stored in their EXIF metadata (e.g. photos taken with a rotated camera).
 

@@ -5,14 +5,14 @@ To save all image annotations in your current session click `File` > `Export Ann
 |---|---|---|---|
 | [Pascal VOC](#saving-annotations-in-pascal-voc-format) | `Pascal-VOC format...` | a folder, one XML file per annotated image | boxes and polygons, with nesting and tags |
 | [YOLO](#saving-annotations-in-yolo-format) | `YOLO format...` | a folder, one text file per annotated image, plus `object.data` | boxes and polygons (nested shapes as separate entries) |
-| [JSON](#saving-annotations-in-json-format) | `JSON format...` | a single file | boxes, polygons and masks (masks new in the next release), with nesting, tags and category colors |
+| [JSON](#saving-annotations-in-json-format) | `JSON format...` | a single file | boxes, polygons and masks, with nesting, tags and category colors |
 | [CSV](#saving-annotations-in-csv-format) | `CSV format...` | a single file | boxes only (nested boxes as separate rows) |
 | [COCO](#saving-annotations-in-coco-format) | `COCO format...` | a single file | boxes, polygons and masks (nested shapes as separate entries) |
 | [PNG masks](#saving-annotations-as-png-masks) | `PNG masks...` | a folder with two mask images per annotated image | masks and polygons (filled) |
 
 For the folder-based formats the program asks for the target folder, for JSON, CSV and COCO for the target file. If errors occur while saving, a report lists the affected files.
 
-[Masks](Bounding-Boxes#shape-specific-functions---pixel-masks) can only be saved in the JSON (new in the next release), COCO and PNG mask formats. The other formats leave them out (together with shapes nested in them), and the report after saving says how many were not saved.
+[Masks](Bounding-Boxes#shape-specific-functions---pixel-masks) can only be saved in the JSON, COCO and PNG mask formats. The other formats leave them out (together with shapes nested in them), and the report after saving says how many were not saved.
 
 #### Saving annotations in Pascal VOC format
 If you choose [Pascal-VOC](http://host.robots.ox.ac.uk/pascal/VOC/) format, the annotations will be saved as XML files. For every image that contains at least one bounding box (rectangular or polygonal), exactly one XML file will be created. The filename of annotation files follows the pattern: <p align="center">`<image-filename>_<image-file-extension>_A.xml`</p> For example, the annotation file for an image file `dummy.png` would be named `dummy_png_A.xml`.
@@ -136,9 +136,6 @@ If you choose to export to JSON format, all annotations will be saved to a singl
 ]
 ```
 
-> [!NOTE]
-> New in the next release.
-
 Masks are saved with a `mask` element instead of `bndbox` or `polygon`. It holds the mask as a compressed run-length encoding, as in the [COCO format](#saving-annotations-in-coco-format) (`size` is `[height, width]` of the image in pixels):
 ```json
 {
@@ -209,9 +206,6 @@ An annotation without a `segmentation` is imported as a box, one with a single p
 The import folder must contain `classes.txt` and the `SegmentationClass` folder. Each object number in an object mask becomes a mask, with the category that most of its pixels have in the category mask. Without a `SegmentationObject` folder, each category in a category mask becomes one mask. Mask files are assigned to the loaded image with the same name (ignoring the extension). The masks must be indexed or grayscale PNGs; pixels with the value 255 (Pascal VOC's "void" border) are ignored.
 
 ### Automatic saving
-> [!NOTE]
-> New in the next release.
-
 Annotations that you haven't exported yet are saved automatically a few seconds after each change, so that they aren't lost if the program crashes or the computer shuts down unexpectedly. There is one file per image folder, in the app's [JSON format](#saving-annotations-in-json-format), in the application data folder:
 
 | System | Folder |
